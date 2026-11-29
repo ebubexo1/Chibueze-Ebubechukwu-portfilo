@@ -1,96 +1,149 @@
-import { motion } from 'framer-motion';
-import { MapPin, Zap } from 'lucide-react';
-import { DATA } from '../data';
+import { ArrowUpRight, MapPin } from 'lucide-react';
+import { EXPERIENCE, PRINCIPLES, PROFILE } from '../data';
+import Reveal from './Reveal';
+import SectionHeading from './SectionHeading';
 
-const fade = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }
-});
+const PROFILE_ROWS = [
+  ['Role', 'Full-stack engineer'],
+  ['Base', 'Lagos, Nigeria'],
+  ['Focus', 'SaaS · Fintech · Commerce'],
+  ['Currently', 'Founder, Flowora'],
+  ['Education', 'BSc Computer Science, NOUN'],
+];
 
-const About = () => (
-  <div className="py-24 space-y-20">
-    <div className="grid md:grid-cols-2 gap-16 items-center">
-      <motion.div {...fade()}>
-        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-violet-600">About Me</span>
-        <h2 className="text-4xl md:text-5xl font-black mt-3 mb-6 dark:text-white leading-tight tracking-tighter">
-          Building the web,<br />
-          <span className="text-gray-300 dark:text-zinc-600 font-light italic">one line at a time.</span>
-        </h2>
-        <p className="text-gray-500 dark:text-gray-400 text-base leading-relaxed mb-6">{DATA.profile.professionalBio}</p>
-        <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-          <MapPin size={14} className="text-violet-500 flex-shrink-0" />
-          <span>Based in Nigeria — building for the African web</span>
+export default function About() {
+  return (
+    <section id="about" className="border-b border-line py-20 sm:py-28">
+      <div className="container-x">
+        <SectionHeading
+          index="02"
+          label="About"
+          title={
+            <>
+              Engineering with <span className="serif text-accent-text">taste</span>.
+            </>
+          }
+          note="Two years of shipping, one SaaS founded, and a bias for the details most people skip."
+        />
+
+        <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <Reveal>
+            <p className="text-[clamp(1.35rem,2.4vw,1.9rem)] font-medium leading-[1.32] tracking-[-0.025em] text-balance">
+              I care about the last 10% — the part people{' '}
+              <span className="serif text-accent-text">feel</span>.
+            </p>
+            <p className="mt-6 max-w-[62ch] text-[14px] leading-relaxed text-muted">
+              {PROFILE.longBio}
+            </p>
+            <p className="mt-4 max-w-[62ch] text-[14px] leading-relaxed text-muted">
+              {PROFILE.bio}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
+              <span className="flex items-center gap-2 text-[12px] text-muted">
+                <MapPin size={13} className="text-accent-text" />
+                {PROFILE.location} · WAT
+              </span>
+              <span className="flex items-center gap-2 text-[12px] text-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                {PROFILE.availability}
+              </span>
+              <span className="mono text-[9px] uppercase tracking-[0.16em] text-faint">
+                Open source · Hackathons · Freelance
+              </span>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="card p-6">
+              <div className="flex items-center justify-between">
+                <span className="mono text-[9px] uppercase tracking-[0.2em] text-faint">Profile</span>
+                <span className="mono text-[9px] text-faint">v2026</span>
+              </div>
+
+              <dl className="mt-5">
+                {PROFILE_ROWS.map(([term, value]) => (
+                  <div
+                    key={term}
+                    className="flex items-baseline justify-between gap-4 border-b border-line py-3 last:border-b-0"
+                  >
+                    <dt className="mono text-[9px] uppercase tracking-[0.16em] text-faint">{term}</dt>
+                    <dd className="text-right text-[12.5px] font-medium">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="group mt-5 flex items-center justify-between rounded-xl border border-line bg-ink-soft px-4 py-3 transition-colors hover:border-accent"
+              >
+                <span className="text-[12px] font-medium">Say hello</span>
+                <ArrowUpRight
+                  size={14}
+                  className="text-faint transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-text"
+                />
+              </a>
+            </div>
+          </Reveal>
         </div>
-      </motion.div>
-      <motion.div {...fade(0.1)} className="grid grid-cols-3 gap-3">
-        {DATA.profile.stats.map((stat, i) => (
-          <div key={i} className="p-5 border border-gray-100 dark:border-white/5 rounded-2xl flex flex-col items-center justify-center bg-gray-50/50 dark:bg-white/[0.02] hover:border-violet-200 dark:hover:border-violet-800/40 transition-colors text-center">
-            <h3 className="text-3xl font-black text-violet-600">{stat.value}</h3>
-            <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-1">{stat.label}</p>
+
+        <div className="mt-20">
+          <div className="flex items-center gap-3">
+            <span className="label">Experience</span>
+            <span className="h-px flex-1 bg-line" />
           </div>
-        ))}
-        <div className="col-span-3 p-5 border border-violet-100 dark:border-violet-900/20 rounded-2xl bg-violet-50/50 dark:bg-violet-950/10">
-          <span className="text-[9px] font-black uppercase tracking-[0.2em] text-violet-500 block mb-1.5">Philosophy</span>
-          <p className="text-sm text-gray-600 dark:text-gray-300 italic">"{DATA.profile.philosophy}"</p>
-        </div>
-      </motion.div>
-    </div>
 
-    <motion.div {...fade(0.1)}>
-      <div className="rounded-2xl overflow-hidden border border-gray-200 dark:border-white/10 shadow-sm max-w-2xl">
-        <div className="flex items-center gap-1.5 px-4 py-3 bg-gray-100 dark:bg-white/5 border-b border-gray-200 dark:border-white/10">
-          <span className="w-3 h-3 rounded-full bg-red-400" />
-          <span className="w-3 h-3 rounded-full bg-yellow-400" />
-          <span className="w-3 h-3 rounded-full bg-green-400" />
-          <span className="ml-3 text-xs font-mono text-gray-400">~/ebube/whoami</span>
-        </div>
-        <div className="px-5 py-5 bg-gray-950 dark:bg-black font-mono text-sm space-y-2">
-          <p><span className="text-violet-400">$</span> <span className="text-green-400">whoami</span></p>
-          <div className="pl-2 space-y-1 text-xs">
-            <p><span className="text-yellow-400">name</span>    <span className="text-gray-500">:</span> <span className="text-gray-200">Chibueze Ebubechukwu Peter</span></p>
-            <p><span className="text-yellow-400">alias</span>   <span className="text-gray-500">:</span> <span className="text-gray-200">Ebube</span></p>
-            <p><span className="text-yellow-400">role</span>    <span className="text-gray-500">:</span> <span className="text-violet-300">Fullstack Developer</span></p>
-            <p><span className="text-yellow-400">location</span><span className="text-gray-500">:</span> <span className="text-gray-200">Nigeria 🇳🇬</span></p>
-            <p><span className="text-yellow-400">exp</span>     <span className="text-gray-500">:</span> <span className="text-green-400">2+ years</span></p>
-            <p><span className="text-yellow-400">focus</span>   <span className="text-gray-500">:</span> <span className="text-gray-200">["African fintech", "SaaS", "Open Source"]</span></p>
-            <p><span className="text-yellow-400">status</span>  <span className="text-gray-500">:</span> <span className="text-green-400 animate-pulse">● available for work</span></p>
+          <div>
+            {EXPERIENCE.map((entry, index) => (
+              <Reveal key={`${entry.company}-${entry.period}`} delay={index * 0.05}>
+                <div className="group grid gap-3 border-b border-line py-7 sm:grid-cols-[132px_1fr] sm:gap-8">
+                  <span className="mono pt-0.5 text-[9px] uppercase tracking-[0.16em] text-faint">
+                    {entry.period}
+                  </span>
+                  <div>
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <h3 className="text-[17px] font-medium tracking-tight">{entry.role}</h3>
+                      <span className="text-[12px] text-accent-text">{entry.company}</span>
+                    </div>
+                    <p className="mt-2 max-w-[64ch] text-[13.5px] leading-relaxed text-muted">
+                      {entry.note}
+                    </p>
+                    <div className="mono mt-3 flex flex-wrap gap-x-2.5 gap-y-1 text-[9px] uppercase tracking-[0.12em] text-faint">
+                      {entry.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+
+            <div className="grid gap-3 py-7 sm:grid-cols-[132px_1fr] sm:gap-8">
+              <span className="mono pt-0.5 text-[9px] uppercase tracking-[0.16em] text-faint">
+                Education
+              </span>
+              <div>
+                <h3 className="text-[17px] font-medium tracking-tight">BSc Computer Science</h3>
+                <p className="mt-1 text-[13px] text-muted">
+                  National Open University of Nigeria · Lagos
+                </p>
+              </div>
+            </div>
           </div>
-          <p className="text-gray-600 text-xs pt-1">▌</p>
+        </div>
+
+        <div className="mt-20 grid gap-8 sm:grid-cols-3">
+          {PRINCIPLES.map((principle, index) => (
+            <Reveal key={principle.number} delay={index * 0.08}>
+              <div className="border-t border-line pt-5">
+                <span className="mono text-[9px] text-accent-text">{principle.number}</span>
+                <h3 className="mt-3 text-[15px] font-medium tracking-tight">{principle.title}</h3>
+                <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{principle.body}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
-    </motion.div>
-
-    <motion.div {...fade(0.1)}>
-      <div className="flex items-center gap-4 mb-8">
-        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">Highlights</span>
-        <div className="flex-1 h-px bg-gray-100 dark:bg-white/5" />
-      </div>
-      <div className="grid md:grid-cols-3 gap-4">
-        {DATA.profile.highlights.map((h, i) => (
-          <motion.div key={i} {...fade(i * 0.1)} className="p-6 border border-gray-100 dark:border-white/5 rounded-2xl bg-gray-50/30 dark:bg-white/[0.02] hover:border-violet-200 dark:hover:border-violet-800/30 transition-all">
-            <span className="text-3xl mb-4 block">{h.emoji}</span>
-            <h3 className="text-sm font-bold dark:text-white mb-2">{h.title}</h3>
-            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">{h.desc}</p>
-          </motion.div>
-        ))}
-      </div>
-    </motion.div>
-
-    <motion.div {...fade(0.1)}>
-      <div className="flex items-center gap-4 mb-6">
-        <Zap size={14} className="text-violet-500" />
-        <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">Currently focused on</span>
-        <div className="flex-1 h-px bg-gray-100 dark:bg-white/5" />
-      </div>
-      <div className="flex flex-wrap gap-2.5">
-        {['React 19', 'Node.js APIs', 'MongoDB', 'Full-Stack SaaS', 'African Fintech', 'Open Source'].map(tag => (
-          <span key={tag} className="text-xs px-4 py-2 rounded-xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 font-medium hover:border-violet-300 hover:text-violet-600 transition-all cursor-default">{tag}</span>
-        ))}
-      </div>
-    </motion.div>
-  </div>
-);
-
-export default About;
+    </section>
+  );
+}

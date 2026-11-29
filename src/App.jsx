@@ -1,44 +1,88 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import CommandPalette from './components/CommandPalette';
+import ScrollProgress from './components/ScrollProgress';
 import Home from './pages/Home';
-import AboutPage from './pages/AboutPage';
-import ProjectsPage from './pages/ProjectsPage';
-import SkillsPage from './pages/SkillsPage';
-import ContactPage from './pages/ContactPage';
-import { DATA } from './data';
+import Resume from './pages/Resume';
+import { useTheme } from './hooks/useTheme';
 
-function AnimatedRoutes() {
+function Shell() {
+  const { theme, toggleTheme } = useTheme();
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const goToSection = useCallback(
+    (id) => {
+      if (location.pathname !== '/') {
+        navigate('/');
+        window.setTimeout(() => {
+          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 140);
+        return;
+      }
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    [location.pathname, navigate]
+  );
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/skills" element={<SkillsPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-      </Routes>
-    </AnimatePresence>
+    <div className="min-h-screen">
+      <ScrollProgress />
+      <Navbar
+        theme={theme}
+        toggleTheme={toggleTheme}
+        onOpenPalette={() => setPaletteOpen(true)}
+      />
+
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/resume" element={<Resume />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+
+      <Footer onNavigate={goToSection} />
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onToggleTheme={toggleTheme}
+        onNavigate={(id) => {
+          setPaletteOpen(false);
+          goToSection(id);
+        }}
+        theme={theme}
+      />
+    </div>
   );
 }
 
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen overflow-x-hidden">
-        <Navbar />
-        <main>
-          <AnimatedRoutes />
-        </main>
-        <footer className="py-8 text-center border-t border-gray-100 dark:border-white/5">
-          <p className="text-xs text-gray-400">
-            © {new Date().getFullYear()} {DATA.profile.shortName} · Built with React, Node.js & MongoDB
-          </p>
-        </footer>
-      </div>
+      <Shell />
     </BrowserRouter>
   );
 }
-
-export default App;
