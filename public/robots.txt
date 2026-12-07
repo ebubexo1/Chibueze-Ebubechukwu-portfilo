@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chibueze-ebubechukwu-portfilo.vercel.app/sitemap.xml

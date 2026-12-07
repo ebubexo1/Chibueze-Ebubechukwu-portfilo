@@ -49,7 +49,7 @@ export default function CommandPalette({ open, onClose, onToggleTheme, onNavigat
       label: project.title,
       hint: `${project.kind} · ${project.year}`,
       icon: ArrowUpRight,
-      run: () => window.open(project.link, '_blank', 'noopener,noreferrer'),
+      run: () => navigate(`/work/${project.slug}`),
     }));
 
     const actions = [

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Loader2, Send } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Loader2, Send } from 'lucide-react';
 import { PROFILE } from '../data';
-import { submitContactForm, apiConfigured } from '../lib/api';
+import { submitContactForm } from '../lib/api';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
 
@@ -17,12 +17,36 @@ function Field({ label, children }) {
 const inputClass =
   'w-full rounded-xl border border-line bg-ink-soft px-4 py-3.5 text-[13.5px] text-cream outline-none transition-colors placeholder:text-faint focus:border-accent';
 
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    try {
+      field.select();
+      document.execCommand('copy');
+    } finally {
+      document.body.removeChild(field);
+    }
+  }
+}
+
 export default function Contact() {
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+  const [draft, setDraft] = useState(null);
+  const [draftCopied, setDraftCopied] = useState(false);
   const [time, setTime] = useState('');
   const copyTimer = useRef(null);
+  const draftTimer = useRef(null);
+  const manualRef = useRef(null);
+  const sentRef = useRef(null);
 
   useEffect(() => {
     const formatter = new Intl.DateTimeFormat('en-GB', {
@@ -37,17 +61,32 @@ export default function Contact() {
     return () => window.clearInterval(interval);
   }, []);
 
-  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
+  useEffect(
+    () => () => {
+      window.clearTimeout(copyTimer.current);
+      window.clearTimeout(draftTimer.current);
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (status === 'manual') manualRef.current?.focus();
+    else if (status === 'sent') sentRef.current?.focus();
+  }, [status]);
 
   const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      window.clearTimeout(copyTimer.current);
-      copyTimer.current = window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      /* clipboard unavailable */
-    }
+    await copyToClipboard(PROFILE.email);
+    setCopied(true);
+    window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied(false), 1800);
+  };
+
+  const copyDraft = async () => {
+    if (!draft) return;
+    await copyToClipboard(`${draft.message}\n\n— ${draft.name}\n${draft.email}`);
+    setDraftCopied(true);
+    window.clearTimeout(draftTimer.current);
+    draftTimer.current = window.setTimeout(() => setDraftCopied(false), 1800);
   };
 
   const onSubmit = async (event) => {
@@ -57,25 +96,29 @@ export default function Contact() {
     setStatus('sending');
     setError('');
 
-    if (!apiConfigured) {
-      const subject = encodeURIComponent(`Project enquiry — ${payload.name}`);
-      const body = encodeURIComponent(
-        `${payload.message}\n\n— ${payload.name}\n${payload.email}`
-      );
-      window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-      setStatus('sent');
-      return;
-    }
-
     try {
       await submitContactForm(payload);
       form.reset();
       setStatus('sent');
     } catch (err) {
+      if (err.code === 'not_configured') {
+        setDraft(payload);
+        setStatus('manual');
+        return;
+      }
       setError(err.message || 'Something went wrong. Please try again.');
       setStatus('error');
     }
   };
+
+  const draftSubject = draft ? `Project enquiry — ${draft.name}` : '';
+  const draftBody = draft ? `${draft.message}\n\n— ${draft.name}\n${draft.email}` : '';
+  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    PROFILE.email
+  )}&su=${encodeURIComponent(draftSubject)}&body=${encodeURIComponent(draftBody)}`;
+  const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+    draftSubject
+  )}&body=${encodeURIComponent(draftBody)}`;
 
   return (
     <section id="contact" className="relative overflow-hidden py-20 sm:py-28">
@@ -168,18 +211,61 @@ export default function Contact() {
 
           <Reveal delay={0.1}>
             <div className="card p-6 sm:p-8">
-              {status === 'sent' ? (
-                <div className="flex min-h-[420px] flex-col items-center justify-center text-center" role="status">
+              {status === 'manual' ? (
+                <div className="flex min-h-[420px] flex-col justify-center">
+                  <span className="mono text-[9px] uppercase tracking-[0.2em] text-faint">Final step</span>
+                  <h3 ref={manualRef} tabIndex={-1} className="mt-3 text-xl font-semibold outline-none">
+                    Send it your way.
+                  </h3>
+                  <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">
+                    Your message is ready to go. Pick the route that works on this device — nothing opens
+                    unless you choose it.
+                  </p>
+
+                  <a
+                    href={gmailHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-accent mt-6 w-full"
+                  >
+                    Open in Gmail <ArrowUpRight size={14} />
+                  </a>
+
+                  <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                    <button type="button" onClick={copyDraft} className="btn btn-ghost w-full">
+                      {draftCopied ? (
+                        <>
+                          Copied <Check size={14} />
+                        </>
+                      ) : (
+                        <>
+                          Copy message <Copy size={13} />
+                        </>
+                      )}
+                    </button>
+                    <a href={mailtoHref} className="btn btn-ghost w-full">
+                      Open mail app
+                    </a>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setStatus('idle')}
+                    className="mono mt-6 self-start text-[9px] uppercase tracking-[0.16em] text-faint transition-colors hover:text-cream"
+                  >
+                    ← Edit message
+                  </button>
+                </div>
+              ) : status === 'sent' ? (
+                <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
                   <span className="grid h-14 w-14 place-items-center rounded-full bg-accent-soft text-accent-text">
                     <Check size={24} />
                   </span>
-                  <h3 className="mt-5 text-xl font-semibold">
-                    {apiConfigured ? 'Message sent.' : 'Email draft ready.'}
+                  <h3 ref={sentRef} tabIndex={-1} className="mt-5 text-xl font-semibold outline-none">
+                    Message sent.
                   </h3>
                   <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-muted">
-                    {apiConfigured
-                      ? "Thanks for reaching out — I'll get back to you within a day."
-                      : 'Your mail app should have the message filled in — hit send and it lands in my inbox.'}
+                    Thanks for reaching out — I&apos;ll get back to you within a day.
                   </p>
                   <button type="button" onClick={() => setStatus('idle')} className="btn btn-ghost mt-6">
                     Send another
@@ -196,7 +282,15 @@ export default function Contact() {
                     </span>
                   </div>
 
-                  <form onSubmit={onSubmit} className="mt-6 space-y-4">
+                  <form onSubmit={onSubmit} className="relative mt-6 space-y-4">
+                    <input
+                      type="text"
+                      name="company"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -left-[9999px] h-px w-px opacity-0"
+                    />
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Name">
                         <input
@@ -251,7 +345,7 @@ export default function Contact() {
                         </>
                       ) : (
                         <>
-                          {apiConfigured ? 'Send message' : 'Send via email'} <Send size={14} />
+                          Send message <Send size={14} />
                         </>
                       )}
                     </button>

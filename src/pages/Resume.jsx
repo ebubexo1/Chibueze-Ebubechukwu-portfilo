@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Download } from 'lucide-react';
 import { PROFILE } from '../data';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 const EXPERIENCE = [
   {
@@ -68,6 +69,13 @@ function SectionTitle({ children }) {
 }
 
 export default function Resume() {
+  usePageMeta({
+    title: 'Résumé — Ebube Peter, Full-Stack Engineer',
+    description:
+      'Résumé for Chibueze Ebubechukwu Peter (Ebube), a full-stack engineer in Lagos building SaaS, fintech and commerce products with React, Node.js and MongoDB.',
+    path: '/resume',
+  });
+
   return (
     <div className="pt-[72px] print:pt-0">
       <div className="container-x max-w-[880px] py-12 print:max-w-none print:py-0">

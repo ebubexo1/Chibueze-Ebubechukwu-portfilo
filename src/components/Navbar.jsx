@@ -34,14 +34,15 @@ export default function Navbar({ theme, toggleTheme, onOpenPalette }) {
   const go = (id) => {
     setMenuOpen(false);
     if (id === 'top') {
+      if (!onHome) {
+        navigate('/');
+        return;
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     if (!onHome) {
-      navigate('/');
-      window.setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
+      navigate(`/#${id}`);
       return;
     }
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });

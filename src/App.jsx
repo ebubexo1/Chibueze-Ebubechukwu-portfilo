@@ -13,7 +13,38 @@ import CommandPalette from './components/CommandPalette';
 import ScrollProgress from './components/ScrollProgress';
 import Home from './pages/Home';
 import Resume from './pages/Resume';
+import CaseStudy from './pages/CaseStudy';
 import { useTheme } from './hooks/useTheme';
+
+function RouteScroll() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+
+    if (hash) {
+      const id = hash.replace('#', '');
+      let frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          document.getElementById(id)?.scrollIntoView({ block: 'start' });
+          root.style.scrollBehavior = previous;
+        });
+      });
+      return () => {
+        cancelAnimationFrame(frame);
+        root.style.scrollBehavior = previous;
+      };
+    }
+
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previous;
+    return undefined;
+  }, [pathname, hash]);
+
+  return null;
+}
 
 function Shell() {
   const { theme, toggleTheme } = useTheme();
@@ -24,10 +55,7 @@ function Shell() {
   const goToSection = useCallback(
     (id) => {
       if (location.pathname !== '/') {
-        navigate('/');
-        window.setTimeout(() => {
-          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 140);
+        navigate(`/#${id}`);
         return;
       }
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -49,6 +77,7 @@ function Shell() {
   return (
     <div className="min-h-screen">
       <ScrollProgress />
+      <RouteScroll />
       <Navbar
         theme={theme}
         toggleTheme={toggleTheme}
@@ -58,6 +87,7 @@ function Shell() {
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/work/:slug" element={<CaseStudy />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

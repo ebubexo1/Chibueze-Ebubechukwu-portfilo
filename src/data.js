@@ -7,6 +7,7 @@ import {
 import { VscCode } from 'react-icons/vsc';
 
 export const PROFILE = {
+  site: 'https://chibueze-ebubechukwu-portfilo.vercel.app',
   name: 'Chibueze Ebubechukwu Peter',
   shortName: 'Ebube Peter',
   firstName: 'Ebube',
@@ -105,6 +106,7 @@ export const PROJECTS = [
     tags: ['TypeScript', 'PlayCanvas', 'Fastify', 'SQLite'],
     cover: 'second-life',
     imagePosition: 'center',
+    live: false,
     link: 'https://github.com/ebubexo1/Second-life-naija',
     repo: 'https://github.com/ebubexo1/Second-life-naija',
     badge: 'In progress',
@@ -230,6 +232,96 @@ export const PROJECTS = [
     badge: 'Live',
   },
 ];
+
+export const CASE_STUDIES = {
+  flowora: {
+    context:
+      'Most small businesses in Lagos run on a notebook, a WhatsApp thread and a payment link. The owner already knows the business — the software makes them retype that knowledge three times, then hands them a report they cannot read.',
+    build:
+      'I designed and built Flowora end-to-end: multi-tenant accounts, an online booking flow, Paystack payments, expense tracking and a reporting layer that turns daily activity into decisions. React and Tailwind on the client; Node, Express and MongoDB behind it.',
+    detail:
+      'Multi-tenancy was the first decision because it shapes every other one: a booking, a payment and an expense belong to a business, not a user. Keeping that boundary in the data model kept the interface simple — one workspace, one set of numbers.',
+    next:
+      'Offline-tolerant point-of-sale, printed receipts, and a faster onboarding path for a trader who has never used business software.',
+    scope: ['Product design', 'Multi-tenant data model', 'Paystack integration', 'Reporting'],
+  },
+  primer: {
+    context:
+      'A classroom with forty students and one working connection. Teachers print worksheets; students lose them, wait a week for feedback, and forget what they got wrong.',
+    build:
+      'Primer turns one printed sheet into a full lesson. Every QR code is a self-contained problem bundle stored on the device, so scanning order never matters and a lost sheet only loses its own problems. Next.js App Router, a versioned service worker, and Supabase for sync when a connection exists.',
+    detail:
+      'The offline model is the product. Each problem had to validate itself without a server, and the next problem had to react to the misconception in the last answer — not merely whether it was right.',
+    next: 'A teacher view that turns the class’s answers into a printable progress report.',
+    scope: ['Offline-first architecture', 'Service worker', 'Adaptive practice', 'Print + QR'],
+  },
+  'second-life-naija': {
+    context:
+      'A persistent world is easy to fake and hard to keep honest. If the browser owns the economy, players find the seam within a day.',
+    build:
+      'Second Life Naija is a vertical slice: scarce goods, player assembly, an in-world phone and AI inhabitants that keep working while you are away. The PlayCanvas client renders; a Fastify + WebSocket server owns the truth; a shared TypeScript package holds the rules both sides run.',
+    detail:
+      'The renderer is a view, never the source of truth. Because the simulation rules are a shared package, the function that predicts a trade on the client is the same one that validates it on the server.',
+    next: 'More streets, social systems, and the moderation tooling a world needs before it opens up.',
+    scope: ['Authoritative server', 'Shared simulation package', 'SQLite + WAL', 'PlayCanvas client'],
+  },
+  batch: {
+    context:
+      'Market traders buy the same goods every week — alone, at retail. Bulk pricing already exists; what is missing is the coordination to reach it.',
+    build:
+      'Batch pools those orders. A trader joins a pool for bread or crayfish, watches it fill, and pays the bulk price when it closes. I built the pooling logic, the live fill and countdown states, the savings math and a seller dashboard.',
+    detail:
+      'The countdown is the product. It creates urgency without inventing it — the pool really does close — and the savings are shown before checkout, not after.',
+    next: 'Payments, pickup logistics and a reputation layer for sellers.',
+    scope: ['Pooling logic', 'Mobile-first buying flow', 'Seller dashboard', 'Price math'],
+  },
+  afrisocial: {
+    context:
+      'Afrisocial connects African creators and communities. The platform was already live when I joined, with real users and other engineers in the codebase.',
+    build:
+      'Backend contribution: tightening API behaviour, improving the data flows behind feeds and profiles, and shipping inside an existing production codebase.',
+    detail:
+      'The work was mostly restraint — read first, match the conventions already there, keep pull requests small enough to review. That is how you add to someone else’s system without leaving fingerprints.',
+    scope: ['REST API work', 'Feed + profile data', 'Open-source collaboration'],
+  },
+  'eagle-altura': {
+    context:
+      'Land is emotional and high-stakes. A property brand needs to feel as solid online as the title it sells.',
+    build:
+      'I built the listing experience, advanced filtering and comparison, and the enquiry journey — with motion used sparingly enough to stay out of the way.',
+    detail:
+      'The photography is the hero. Every layout decision was about giving the property room and making the next step obvious.',
+    next: 'Saved searches and a shortlist a buyer can share with family.',
+    scope: ['Listing experience', 'Filtering + comparison', 'Enquiry flow', 'Editorial layout'],
+  },
+  gozymasterpiece: {
+    context:
+      'For a luxury accessories brand, the photography does the selling. The interface’s job is to disappear.',
+    build:
+      'I built a custom catalogue, product detail pages, cart and checkout around the brand — React, Tailwind and Redux, with image and page structure treated as part of the design.',
+    detail:
+      'Consistent crops, generous whitespace and a checkout that never asks the same question twice.',
+    scope: ['Custom catalogue', 'Cart + checkout', 'Performance-minded images'],
+  },
+  'message-me': {
+    context:
+      'Messaging interfaces are state management with a friendly face: threads, presence, unread counts and the feeling that a message left the moment you hit send.',
+    build:
+      'I focused on the interface: conversation state, presence, unread counts and a compose flow that never makes you think about the software. React, Tailwind and Firebase.',
+    detail:
+      'Optimistic sends with honest delivery states. The interface should feel instant without lying about what the server knows.',
+    scope: ['Realtime threads', 'Presence + unread', 'Compose flow'],
+  },
+  scaffolding: {
+    context:
+      'An industrial scaffolding contractor with decades of work and no digital home. Site managers need proof of capability and a fast route to a quote.',
+    build:
+      'A fast, straightforward site that puts the work first: services, project photography and a quote-request flow, built with plain HTML, CSS and JavaScript.',
+    detail:
+      'No framework was the right call. The page loads quickly on a site phone, and the quote form asks only what the team needs to price the job.',
+    scope: ['Service + project pages', 'Quote flow', 'Dependency-light build'],
+  },
+};
 
 export const EXPERIENCE = [
   {

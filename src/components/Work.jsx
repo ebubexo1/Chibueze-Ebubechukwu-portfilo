@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data';
 import Reveal from './Reveal';
 import SectionHeading from './SectionHeading';
@@ -9,12 +10,10 @@ function FeaturedProject({ project }) {
   return (
     <Reveal className="mt-12">
       <article className="group grid overflow-hidden rounded-[22px] border border-line bg-surface lg:grid-cols-[1.08fr_1fr]">
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to={`/work/${project.slug}`}
           className="relative block min-h-[280px] overflow-hidden border-b border-line bg-ink-soft sm:min-h-[360px] lg:min-h-[460px] lg:border-b-0 lg:border-r"
-          aria-label={`Visit ${project.title}`}
+          aria-label={`Read the ${project.title} case study`}
         >
           <img
             src={project.image}
@@ -32,7 +31,7 @@ function FeaturedProject({ project }) {
             <span className="h-1 w-1 rounded-full bg-accent" />
             {project.badge}
           </span>
-        </a>
+        </Link>
 
         <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-10">
           <div className="mono flex items-center gap-3 text-[9px] uppercase tracking-[0.18em] text-muted">
@@ -43,7 +42,9 @@ function FeaturedProject({ project }) {
           </div>
 
           <h3 className="mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-semibold tracking-[-0.04em]">
-            {project.title}
+            <Link to={`/work/${project.slug}`} className="transition-colors hover:text-accent-text">
+              {project.title}
+            </Link>
           </h3>
 
           <p className="mt-3 text-[14px] leading-relaxed text-muted">{project.description}</p>
@@ -66,15 +67,10 @@ function FeaturedProject({ project }) {
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-accent"
-            >
-              Visit live site <ArrowUpRight size={14} />
-            </a>
-            {project.repo ? (
+            <Link to={`/work/${project.slug}`} className="btn btn-accent">
+              Read case study <ArrowRight size={14} />
+            </Link>
+            {project.live === false ? (
               <a
                 href={project.repo}
                 target="_blank"
@@ -83,7 +79,28 @@ function FeaturedProject({ project }) {
               >
                 Source ↗
               </a>
-            ) : null}
+            ) : (
+              <>
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mono text-[9px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-cream"
+                >
+                  Live site ↗
+                </a>
+                {project.repo ? (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mono text-[9px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-cream"
+                  >
+                    Source ↗
+                  </a>
+                ) : null}
+              </>
+            )}
           </div>
         </div>
       </article>
@@ -95,12 +112,10 @@ function ProjectCard({ project, index }) {
   return (
     <Reveal delay={(index % 2) * 0.06}>
       <article className="group">
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to={`/work/${project.slug}`}
           className="relative block overflow-hidden rounded-[14px] border border-line bg-surface"
-          aria-label={`Visit ${project.title}`}
+          aria-label={`Read the ${project.title} case study`}
         >
           <div className="aspect-[16/10] overflow-hidden">
             {project.cover === 'second-life' ? (
@@ -125,14 +140,18 @@ function ProjectCard({ project, index }) {
             {String(index).padStart(2, '0')}
           </span>
           <span className="absolute bottom-3 right-3 flex translate-y-2 items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 mono text-[8px] uppercase tracking-[0.14em] text-accent-ink opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            Visit <ArrowUpRight size={10} />
+            Case study <ArrowUpRight size={10} />
           </span>
-        </a>
+        </Link>
 
         <div className="mt-4 flex items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <h3 className="text-[17px] font-semibold tracking-tight">{project.title}</h3>
+              <h3 className="text-[17px] font-semibold tracking-tight">
+                <Link to={`/work/${project.slug}`} className="transition-colors hover:text-accent-text">
+                  {project.title}
+                </Link>
+              </h3>
               <span className="mono text-[9px] uppercase tracking-[0.14em] text-faint">
                 {project.year}
               </span>
@@ -144,10 +163,13 @@ function ProjectCard({ project, index }) {
               {project.summary}
             </p>
           </div>
-          <ArrowUpRight
-            size={16}
-            className="mt-1 shrink-0 text-faint transition-colors group-hover:text-accent-text"
-          />
+          <Link
+            to={`/work/${project.slug}`}
+            aria-label={`Read the ${project.title} case study`}
+            className="mt-1 shrink-0 text-faint transition-colors hover:text-accent-text group-hover:text-accent-text"
+          >
+            <ArrowUpRight size={16} />
+          </Link>
         </div>
 
         <div className="mono mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] uppercase tracking-[0.12em] text-faint">
