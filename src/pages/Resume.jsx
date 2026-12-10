@@ -41,7 +41,7 @@ const PROJECTS = [
   },
   {
     name: 'Second Life Naija',
-    detail: 'Persistent 3D social world with an authoritative Fastify server, shared simulation rules and SQLite persistence.',
+    detail: 'Persistent 3D social world with an authoritative realtime server, shared simulation rules and SQLite persistence.',
   },
   {
     name: 'Batch',
@@ -55,8 +55,8 @@ const PROJECTS = [
 
 const SKILLS = [
   ['Frontend', 'React, Next.js, TypeScript, JavaScript, Tailwind CSS, Framer Motion, Vite'],
-  ['Backend', 'Node.js, Express, Fastify, REST APIs, MongoDB, PostgreSQL, Supabase, SQLite, Redis'],
-  ['Platform', 'Git, GitHub, Docker, Vercel, Paystack, Figma'],
+  ['Backend', 'Node.js, Express, REST APIs, MongoDB, Supabase, SQLite, Redis'],
+  ['Platform', 'Git, GitHub, Vercel, Paystack, Figma'],
   ['Practice', 'API design, performance, design systems, accessibility, responsive UI'],
 ];
 
@@ -125,7 +125,7 @@ export default function Resume() {
             <p className="max-w-[70ch] text-[12.5px] leading-relaxed text-muted">
               Full-stack engineer with 2+ years building production web applications end-to-end.
               Founder of Flowora, a business SaaS for African SMEs. Comfortable across React and
-              Next.js on the frontend and Node.js, Express, Fastify, MongoDB and PostgreSQL on the
+              Next.js on the frontend and Node.js, Express, MongoDB and Supabase on the
               backend. I care about performance, clean data models and the details users feel.
             </p>
           </section>

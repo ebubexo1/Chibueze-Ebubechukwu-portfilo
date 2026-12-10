@@ -1,8 +1,8 @@
 import {
   SiJavascript, SiTypescript, SiReact, SiTailwindcss, SiGithub, SiLinkedin,
   SiX, SiInstagram, SiNodedotjs, SiMongodb, SiExpress, SiGit, SiVite,
-  SiHtml5, SiCss3, SiNextdotjs, SiSupabase, SiPostgresql, SiSqlite,
-  SiRedis, SiDocker, SiVercel, SiFramer, SiFastify,
+  SiHtml5, SiCss3, SiNextdotjs, SiSupabase, SiSqlite,
+  SiRedis, SiVercel, SiFramer,
 } from 'react-icons/si';
 import { VscCode } from 'react-icons/vsc';
 
@@ -97,13 +97,13 @@ export const PROJECTS = [
     kind: 'Realtime · 3D',
     summary: 'A persistent 3D social world set on Opebi Street, Lagos — with an economy the client is not allowed to invent.',
     description:
-      'A browser-based social world built as a vertical slice of a larger concept: scarce goods, player assembly, an in-world phone and AI inhabitants that keep working while you are away. The PlayCanvas client never owns economic truth — a Fastify server and a shared simulation package do.',
+      'A browser-based social world built as a vertical slice of a larger concept: scarce goods, player assembly, an in-world phone and AI inhabitants that keep working while you are away. The PlayCanvas client never owns economic truth — a Node.js server and a shared simulation package do.',
     highlights: [
-      'Authoritative Fastify + WebSocket server with a world tick',
+      'Authoritative WebSocket server with a world tick',
       'Renderer-agnostic rules package shared by client and server',
       'SQLite persistence with WAL for a living economy',
     ],
-    tags: ['TypeScript', 'PlayCanvas', 'Fastify', 'SQLite'],
+    tags: ['TypeScript', 'PlayCanvas', 'WebSocket', 'SQLite'],
     cover: 'second-life',
     imagePosition: 'center',
     live: false,
@@ -259,7 +259,7 @@ export const CASE_STUDIES = {
     context:
       'A persistent world is easy to fake and hard to keep honest. If the browser owns the economy, players find the seam within a day.',
     build:
-      'Second Life Naija is a vertical slice: scarce goods, player assembly, an in-world phone and AI inhabitants that keep working while you are away. The PlayCanvas client renders; a Fastify + WebSocket server owns the truth; a shared TypeScript package holds the rules both sides run.',
+      'Second Life Naija is a vertical slice: scarce goods, player assembly, an in-world phone and AI inhabitants that keep working while you are away. The PlayCanvas client renders; a Node.js + WebSocket server owns the truth; a shared TypeScript package holds the rules both sides run.',
     detail:
       'The renderer is a view, never the source of truth. Because the simulation rules are a shared package, the function that predicts a trade on the client is the same one that validates it on the server.',
     next: 'More streets, social systems, and the moderation tooling a world needs before it opens up.',
@@ -386,10 +386,8 @@ export const STACK = [
     items: [
       { name: 'Node.js', icon: SiNodedotjs, note: 'Runtime' },
       { name: 'Express', icon: SiExpress, note: 'REST APIs' },
-      { name: 'Fastify', icon: SiFastify, note: 'Realtime services' },
       { name: 'MongoDB', icon: SiMongodb, note: 'Document data' },
-      { name: 'PostgreSQL', icon: SiPostgresql, note: 'Relational data' },
-      { name: 'Supabase', icon: SiSupabase, note: 'Auth + Postgres' },
+      { name: 'Supabase', icon: SiSupabase, note: 'Auth + database' },
       { name: 'SQLite', icon: SiSqlite, note: 'Embedded stores' },
       { name: 'Redis', icon: SiRedis, note: 'Caching' },
     ],
@@ -400,7 +398,6 @@ export const STACK = [
     items: [
       { name: 'Git', icon: SiGit, note: 'Version control' },
       { name: 'GitHub', icon: SiGithub, note: 'Collaboration' },
-      { name: 'Docker', icon: SiDocker, note: 'Environments' },
       { name: 'Vercel', icon: SiVercel, note: 'Deployment' },
       { name: 'VS Code', icon: VscCode, note: 'Daily driver' },
       { name: 'Figma', icon: null, note: 'Design handoff' },
@@ -421,6 +418,6 @@ export const CAPABILITIES = [
 
 export const TECH_MARQUEE = [
   'React', 'TypeScript', 'Node.js', 'MongoDB', 'Next.js', 'Tailwind',
-  'Express', 'Fastify', 'PostgreSQL', 'Supabase', 'Framer Motion', 'Vite',
-  'Docker', 'Vercel', 'Git', 'Paystack',
+  'Express', 'Supabase', 'Framer Motion', 'Vite',
+  'Vercel', 'Git', 'Paystack',
 ];
