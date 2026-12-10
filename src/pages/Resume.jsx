@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Download } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Download } from 'lucide-react';
 import { PROFILE } from '../data';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -15,7 +15,7 @@ const EXPERIENCE = [
     ],
   },
   {
-    period: '2025 — Present',
+    period: '2022 — Present',
     role: 'Freelance Full-stack Engineer',
     company: 'Independent',
     points: [
@@ -87,13 +87,18 @@ export default function Resume() {
             <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
             Back to portfolio
           </Link>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="btn btn-accent h-9 px-4 py-0 text-[12px]"
-          >
-            Save as PDF <Download size={14} />
-          </button>
+          <div className="flex items-center gap-2">
+            <Link to="/cv" className="btn btn-ghost h-9 px-4 py-0 text-[12px]">
+              Front-end CV <ArrowUpRight size={14} />
+            </Link>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="btn btn-accent h-9 px-4 py-0 text-[12px]"
+            >
+              Save as PDF <Download size={14} />
+            </button>
+          </div>
         </div>
 
         <article className="resume-card card p-7 sm:p-10 print:border-0 print:p-0">

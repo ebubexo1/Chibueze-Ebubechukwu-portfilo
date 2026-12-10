@@ -332,7 +332,7 @@ export const EXPERIENCE = [
     tags: ['React', 'Node.js', 'MongoDB', 'Paystack'],
   },
   {
-    period: '2025 — Now',
+    period: '2022 — Now',
     role: 'Freelance Full-stack Engineer',
     company: 'Independent',
     note: 'Shipping product sites and web apps for clients across real estate, commerce, education and services — from first sketch to deployment.',

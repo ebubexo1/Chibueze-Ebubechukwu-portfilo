@@ -13,6 +13,7 @@ import CommandPalette from './components/CommandPalette';
 import ScrollProgress from './components/ScrollProgress';
 import Home from './pages/Home';
 import Resume from './pages/Resume';
+import Cv from './pages/Cv';
 import CaseStudy from './pages/CaseStudy';
 import { useTheme } from './hooks/useTheme';
 
@@ -88,6 +89,7 @@ function Shell() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work/:slug" element={<CaseStudy />} />
+          <Route path="/cv" element={<Cv />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

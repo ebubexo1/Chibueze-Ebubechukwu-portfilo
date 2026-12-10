@@ -42,6 +42,7 @@ Built with React + Vite, Tailwind CSS and Framer Motion, with an optional Node/E
 |---|---|
 | `/` | Home — Hero, selected work, about, stack, contact |
 | `/work/:slug` | Project case study |
+| `/cv` | One-page front-end CV, print/PDF ready |
 | `/resume` | Résumé with print-to-PDF styling |
 
 ## Contact delivery
