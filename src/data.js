@@ -23,10 +23,10 @@ export const PROFILE = {
     'Full-stack engineer in Lagos, shipping SaaS, fintech and commerce products end-to-end — React in the browser, Node and MongoDB behind it.',
   bio: 'I care about the last 10% — the empty states, the loading skeleton, the moment a payment clears. That is where a product stops feeling like software and starts feeling inevitable.',
   longBio:
-    'I started building in 2024 and have been shipping production software ever since: client sites, hackathon prototypes, an open-source social platform and a business SaaS I founded. I like problems where design and engineering are the same conversation — where a clean data model is also a clean interface.',
+    'I started building in 2022 and have been shipping production software ever since: client sites, hackathon prototypes, an open-source social platform and a business SaaS I founded. I like problems where design and engineering are the same conversation — where a clean data model is also a clean interface.',
   philosophy: 'Simplicity is the ultimate sophistication.',
   stats: [
-    { value: '2+', label: 'Years shipping' },
+    { value: '4+', label: 'Years shipping' },
     { value: '10+', label: 'Products built' },
     { value: '1', label: 'SaaS founded' },
   ],

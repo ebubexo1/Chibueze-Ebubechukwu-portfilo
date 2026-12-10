@@ -23,7 +23,7 @@ export default function About() {
               Engineering with <span className="serif text-accent-text">taste</span>.
             </>
           }
-          note="Two years of shipping, one SaaS founded, and a bias for the details most people skip."
+          note="Four years of shipping, one SaaS founded, and a bias for the details most people skip."
         />
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">

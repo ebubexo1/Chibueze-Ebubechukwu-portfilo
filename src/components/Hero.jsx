@@ -190,7 +190,7 @@ export default function Hero() {
               </span>
               <div>
                 <p className="mono text-[8px] uppercase tracking-[0.14em] text-faint">Shipping since</p>
-                <p className="text-xs font-semibold leading-tight">2024</p>
+                <p className="text-xs font-semibold leading-tight">2022</p>
               </div>
             </div>
 

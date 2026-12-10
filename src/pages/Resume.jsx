@@ -123,7 +123,7 @@ export default function Resume() {
           <section className="mt-7">
             <SectionTitle>Summary</SectionTitle>
             <p className="max-w-[70ch] text-[12.5px] leading-relaxed text-muted">
-              Full-stack engineer with 2+ years building production web applications end-to-end.
+              Full-stack engineer with 4+ years building production web applications end-to-end.
               Founder of Flowora, a business SaaS for African SMEs. Comfortable across React and
               Next.js on the frontend and Node.js, Express, MongoDB and Supabase on the
               backend. I care about performance, clean data models and the details users feel.
